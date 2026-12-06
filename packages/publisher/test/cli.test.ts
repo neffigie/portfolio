@@ -12,7 +12,7 @@ describe("publisher CLI", () => {
         "--out",
         ".build/publication",
         "--site-origin",
-        "https://neffigie.dev",
+        "https://neffigie.com",
         "--allow-warning",
         "content.missing-image-alt",
         "--allow-warning",
@@ -22,7 +22,7 @@ describe("publisher CLI", () => {
       command: "build",
       source: "source.json",
       out: ".build/publication",
-      siteOrigin: "https://neffigie.dev",
+      siteOrigin: "https://neffigie.com",
       allowedWarnings: new Set([
         "content.missing-image-alt",
         "content.unknown-code-language",

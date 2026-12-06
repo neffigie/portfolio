@@ -168,7 +168,7 @@ the hook at `pocketbase/pb_hooks/amplify-publication.pb.js`.
 
 ### 1. Create the Amplify webhook
 
-1. Open the AWS Amplify console and select the `neffigie.dev` application.
+1. Open the AWS Amplify console and select the `neffigie.com` application.
 2. Go to **Hosting → Build settings**.
 3. Find **Incoming webhooks** and choose **Create webhook**.
 4. Use the name `pocketbase-publication`.
@@ -239,7 +239,7 @@ it does not send record-change events to external services such as Amplify.
 2. Watch **Amplify → Deployments** and confirm a `main` build starts without a
    Git commit.
 3. Wait for the build to finish, then verify the older PocketBase changes on
-   [neffigie.dev](https://neffigie.dev/).
+   [neffigie.com](https://neffigie.com/).
 4. Make a harmless edit to an `entries` record in PocketBase and save it.
 5. Confirm that another Amplify build starts and that the deployed page reflects
    the new value after the build completes.

@@ -42,7 +42,7 @@ describe("link classification", () => {
 
   it("classifies fragments, relative URLs, and same-origin URLs as internal", async () => {
     const result = await compileDocument(
-      '<a href="#part">Fragment</a><a href="../about">About</a><a href="https://neffigie.dev/resume">Résumé</a>',
+      '<a href="#part">Fragment</a><a href="../about">About</a><a href="https://neffigie.com/resume">Résumé</a>',
       createCompilationContext(),
       [linkClassificationPlugin, proseNormalizationPlugin],
     );
@@ -50,7 +50,7 @@ describe("link classification", () => {
     expect(result.html.match(/data-link-kind="internal"/gu)).toHaveLength(3);
     expect(result.html).toContain('href="#part"');
     expect(result.html).toContain('href="../about"');
-    expect(result.html).toContain('href="https://neffigie.dev/resume"');
+    expect(result.html).toContain('href="https://neffigie.com/resume"');
   });
 
   it("secures external HTTP links without forcing or removing a target", async () => {

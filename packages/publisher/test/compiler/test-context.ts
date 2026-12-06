@@ -9,7 +9,7 @@ export function createCompilationContext(
   return {
     recordId: "entry-1",
     route: "/entry-1",
-    siteOrigin: "https://neffigie.dev",
+    siteOrigin: "https://neffigie.com",
     diagnostics: new DiagnosticCollector(),
     media: {
       request() {
