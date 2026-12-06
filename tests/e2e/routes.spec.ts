@@ -113,15 +113,32 @@ test("the hand-drawn mark leads the page without creating horizontal overflow", 
   );
   await expect(page.locator("#home-title .home-name")).toHaveCount(0);
   await expect(page.locator(".home-introduction .prose")).toHaveCount(0);
-  await expect(page.locator(".home-social-link")).toHaveText([
-    "anna@neffigie.com",
-    "linkedin",
-    "github",
-    "tiktok",
-    "instagram",
-    "youtube",
-    "x/twitter",
-  ]);
+  const rows = page.locator(".home-social-links");
+  const expectedRows = [
+    ["anna@neffigie.com", "linkedin", "github"],
+    ["tiktok", "instagram", "youtube", "twitter", "bluesky", "threads"],
+    [
+      "kofi",
+      "letterboxd",
+      "storygraph",
+      "patreon",
+      "bandcamp",
+      "substack",
+      "cara",
+      "soundcloud",
+    ],
+  ];
+  await expect(rows).toHaveCount(expectedRows.length);
+  for (const [index, labels] of expectedRows.entries()) {
+    await expect(rows.nth(index).locator("a")).toHaveText(labels);
+  }
+  await expect(
+    rows.getByRole("link", { name: "twitter" }).locator("img"),
+  ).toHaveAttribute("src", "/brand/social/twitter.svg");
+  for (const icon of await rows.locator("img").all()) {
+    await expect(icon).toHaveJSProperty("complete", true);
+    await expect(icon).not.toHaveJSProperty("naturalWidth", 0);
+  }
   await expect(page.getByRole("link", { name: "itch.io" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "twitch" })).toHaveCount(0);
 
@@ -215,6 +232,28 @@ test("the hand-drawn mark leads the page without creating horizontal overflow", 
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
+    const rowBounds = await rows.evaluateAll((lists) =>
+      lists.map((list) => {
+        const boxes = [...list.querySelectorAll("a")].map((link) =>
+          link.getBoundingClientRect(),
+        );
+        return {
+          top: Math.min(...boxes.map((box) => box.top)),
+          bottom: Math.max(...boxes.map((box) => box.bottom)),
+          left: Math.min(...boxes.map((box) => box.left)),
+          right: Math.max(...boxes.map((box) => box.right)),
+          lines: new Set(boxes.map((box) => box.top)).size,
+        };
+      }),
+    );
+    for (const [index, bounds] of rowBounds.entries()) {
+      expect(bounds.left).toBeGreaterThanOrEqual(0);
+      expect(bounds.right).toBeLessThanOrEqual(width);
+      const previousRow = rowBounds[index - 1];
+      if (previousRow) expect(bounds.top).toBeGreaterThan(previousRow.bottom);
+      if (width === 1440) expect(bounds.lines).toBe(1);
+    }
+    if (width === 390) expect(rowBounds.at(-1)?.lines).toBeGreaterThan(1);
   }
 });
 

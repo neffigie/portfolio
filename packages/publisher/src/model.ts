@@ -45,24 +45,41 @@ export const SocialServiceSchema = z.enum([
   "tiktok",
   "instagram",
   "youtube",
-  "x",
+  "twitter",
+  "bluesky",
+  "threads",
+  "kofi",
+  "letterboxd",
+  "storygraph",
+  "patreon",
+  "bandcamp",
+  "substack",
+  "cara",
+  "soundcloud",
   "itchio",
   "twitch",
 ]);
 export type SocialService = z.infer<typeof SocialServiceSchema>;
 
+const socialService = z.preprocess(
+  (service) =>
+    service === "x" || service === "x/twitter" ? "twitter" : service,
+  SocialServiceSchema,
+);
+
 export const SourceSocialLinkSchema = z.strictObject({
   id: z.string().min(1),
-  service: SocialServiceSchema,
+  service: socialService,
   label: z.string().min(1),
   href: z.string().min(1),
-  sortOrder: z.number().int().positive(),
+  row: z.number().default(0),
+  sortOrder: z.number().int().nonnegative(),
   enabled: z.boolean(),
 });
 export type SourceSocialLink = z.infer<typeof SourceSocialLinkSchema>;
 
 export const SocialLinkSchema = z.strictObject({
-  service: SocialServiceSchema,
+  service: socialService,
   label: z.string().min(1),
   href: z
     .string()
@@ -71,7 +88,8 @@ export const SocialLinkSchema = z.strictObject({
         /^https:\/\//u.test(value) || /^mailto:[^@\s]+@[^@\s]+$/u.test(value),
       "Social link href must use HTTPS or mailto.",
     ),
-  sortOrder: z.number().int().positive(),
+  row: z.number().default(0),
+  sortOrder: z.number().int().nonnegative(),
 });
 export type SocialLink = z.infer<typeof SocialLinkSchema>;
 

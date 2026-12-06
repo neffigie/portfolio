@@ -4,11 +4,22 @@
 		<h1 id="home-title">
 			{{ partial "brand-mark.html" (dict "name" "sketch" "class" "home-mark" "alt" "Anna Noelle") }}
 		</h1>
-		<ul class="home-social-links" aria-label="social links">
-			{{ range hugo.Data.publication.socialLinks }}
-				<li><a class="home-social-link" href="{{ .href }}"{{ if ne .service "email" }} rel="me"{{ end }}>{{ partial "social-icon.html" .service }}<span>{{ .label }}</span></a></li>
-			{{ end }}
-		</ul>
+		{{ $links := hugo.Data.publication.socialLinks }}
+		{{ $rows := slice }}
+		{{ range $links }}
+			{{ $rows = $rows | append .row }}
+		{{ end }}
+		{{ with $rows }}
+			<div class="home-social-rows" role="group" aria-label="social links">
+				{{ range uniq . }}
+					<ul class="home-social-links">
+						{{ range where $links "row" . }}
+							<li><a class="home-social-link" href="{{ .href }}"{{ if ne .service "email" }} rel="me"{{ end }}>{{ partial "social-icon.html" .service }}<span>{{ .label }}</span></a></li>
+						{{ end }}
+					</ul>
+				{{ end }}
+			</div>
+		{{ end }}
 	</section>
 </main>
 {{ end }}

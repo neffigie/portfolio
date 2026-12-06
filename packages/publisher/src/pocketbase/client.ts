@@ -33,6 +33,7 @@ const socialLinkFields = [
   "service",
   "label",
   "href",
+  "row",
   "sort_order",
   "enabled",
 ].join(",");

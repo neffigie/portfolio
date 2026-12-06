@@ -29,6 +29,7 @@ export const PocketBaseSocialLinkRecordSchema = z.strictObject({
   service: z.string(),
   label: z.string(),
   href: z.string(),
+  row: z.number().default(0),
   sort_order: z.number().int().nonnegative(),
   enabled: z.boolean(),
 });
@@ -80,9 +81,10 @@ export function mapPocketBaseSocialLink(
   const record = PocketBaseSocialLinkRecordSchema.parse(recordInput);
   return SourceSocialLinkSchema.parse({
     id: record.id,
-    service: record.service === "x/twitter" ? "x" : record.service,
+    service: record.service,
     label: record.label,
     href: record.href,
+    row: record.row,
     sortOrder: record.sort_order,
     enabled: record.enabled,
   });

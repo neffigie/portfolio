@@ -15,6 +15,7 @@ function social(
     service,
     label: service,
     href: `https://example.com/${service}`,
+    row: 0,
     sortOrder: 10,
     enabled: true,
     ...overrides,
@@ -22,14 +23,16 @@ function social(
 }
 
 describe("prepareSocialLinks", () => {
-  it("publishes only enabled records in explicit order", () => {
+  it("publishes enabled records by row and then by sort order", () => {
     expect(
       prepareSocialLinks([
-        social("github", { sortOrder: 3 }),
-        social("twitch", { sortOrder: 21, enabled: false }),
+        social("github", { row: 10, sortOrder: 1 }),
+        social("linkedin", { row: 2, sortOrder: 2 }),
+        social("twitch", { row: 4, sortOrder: 21, enabled: false }),
         social("email", {
           label: "anna@neffigie.com",
           href: "mailto:anna@neffigie.com",
+          row: 2,
           sortOrder: 1,
         }),
       ]),
@@ -38,13 +41,22 @@ describe("prepareSocialLinks", () => {
         service: "email",
         label: "anna@neffigie.com",
         href: "mailto:anna@neffigie.com",
+        row: 2,
         sortOrder: 1,
+      },
+      {
+        service: "linkedin",
+        label: "linkedin",
+        href: "https://example.com/linkedin",
+        row: 2,
+        sortOrder: 2,
       },
       {
         service: "github",
         label: "github",
         href: "https://example.com/github",
-        sortOrder: 3,
+        row: 10,
+        sortOrder: 1,
       },
     ]);
   });
@@ -70,6 +82,7 @@ describe("mapPocketBaseSocialLink", () => {
         service: "youtube",
         label: "youtube",
         href: "https://www.youtube.com/@neffigie",
+        row: 3,
         sort_order: 12,
         enabled: true,
       }),
@@ -78,26 +91,28 @@ describe("mapPocketBaseSocialLink", () => {
       service: "youtube",
       label: "youtube",
       href: "https://www.youtube.com/@neffigie",
+      row: 3,
       sortOrder: 12,
       enabled: true,
     });
   });
 
-  it("normalizes the PocketBase x/twitter service key", () => {
+  it("maps the Twitter service key", () => {
     expect(
       mapPocketBaseSocialLink({
         id: "x-id",
-        service: "x/twitter",
-        label: "x/twitter",
+        service: "twitter",
+        label: "Twitter",
         href: "https://x.com/neffigie",
         sort_order: 13,
         enabled: true,
       }),
     ).toEqual({
       id: "x-id",
-      service: "x",
-      label: "x/twitter",
+      service: "twitter",
+      label: "Twitter",
       href: "https://x.com/neffigie",
+      row: 0,
       sortOrder: 13,
       enabled: true,
     });
@@ -118,6 +133,7 @@ describe("mapPocketBaseSocialLink", () => {
       service: "email",
       label: "anna@neffigie.com",
       href: "mailto:anna@neffigie.com",
+      row: 0,
       sortOrder: 1,
       enabled: true,
     });

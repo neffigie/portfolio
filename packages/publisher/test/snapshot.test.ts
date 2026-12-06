@@ -104,6 +104,7 @@ const baseInput: SnapshotInput = {
       service: "email",
       label: "anna@neffigie.com",
       href: "mailto:anna@neffigie.com",
+      row: 0,
       sortOrder: 1,
     },
   ],

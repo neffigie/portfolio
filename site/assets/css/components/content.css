@@ -19,6 +19,12 @@
     max-width: 64rem;
   }
 
+  .home-social-rows {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
   .home-social-links {
     display: flex;
     flex-wrap: wrap;
@@ -36,6 +42,16 @@
     content: "|";
     margin-inline: var(--space-2);
     color: var(--border-default);
+  }
+
+  @media (max-width: 48rem) {
+    .home-social-links {
+      column-gap: var(--space-3);
+    }
+
+    .home-social-links li::after {
+      display: none;
+    }
   }
 
   .home-social-link {

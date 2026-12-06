@@ -10,25 +10,29 @@ export function prepareSocialLinks(
 ): SocialLink[] {
   const enabled = sourceLinks.filter(({ enabled }) => enabled);
   const services = new Set<string>();
-  const orders = new Set<number>();
+  const orders = new Set<string>();
 
   for (const link of enabled) {
     if (services.has(link.service)) {
       throw new TypeError(`Duplicate social service ${link.service}.`);
     }
-    if (orders.has(link.sortOrder)) {
-      throw new TypeError(`Duplicate social sort order ${link.sortOrder}.`);
+    const order = `${link.row}:${link.sortOrder}`;
+    if (orders.has(order)) {
+      throw new TypeError(
+        `Duplicate social sort order ${link.sortOrder} in row ${link.row}.`,
+      );
     }
     services.add(link.service);
-    orders.add(link.sortOrder);
+    orders.add(order);
   }
 
   return enabled
-    .map(({ service, label, href, sortOrder }) =>
-      SocialLinkSchema.parse({ service, label, href, sortOrder }),
+    .map(({ service, label, href, row, sortOrder }) =>
+      SocialLinkSchema.parse({ service, label, href, row, sortOrder }),
     )
     .sort(
       (left, right) =>
+        left.row - right.row ||
         left.sortOrder - right.sortOrder ||
         compareText(left.service, right.service),
     );
